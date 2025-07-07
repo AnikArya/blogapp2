@@ -1,0 +1,53 @@
+<h1>Blog Manager</h1>
+
+
+<% if @edit_blog %>
+  <h2>Edit Blog</h2>
+ <%= form_with model: @edit_blog, local: true do |form| %>
+    <p>
+      <%= form.label :title %><br>
+      <%= form.text_field :title %>
+    </p>
+
+    <p>
+      <%= form.label :content %><br>
+      <%= form.text_area :content %>
+    </p>
+
+    <p>
+      <%= form.submit %>
+    </p>
+  <% end %>
+<% else %>
+  <h2>New Blog</h2>
+  <%= form_with model: Blog.new, local: true do |form| %>
+    <p>
+      <%= form.label :title %><br>
+      <%= form.text_field :title %>
+    </p>
+
+    <p>
+      <%= form.label :content %><br>
+      <%= form.text_area :content %>
+    </p>
+
+    <p>
+      <%= form.submit %>
+    </p>
+  <% end %>
+<% end %>
+
+
+<hr>
+<h2>All Blogs</h2>
+
+<% @blogs.each do |blog| %>
+  <div style="margin-bottom: 20px;">
+    <strong><%= blog.title %></strong><br>
+    <p><%= blog.content %></p>
+
+    
+    <%= link_to "Edit", blogs_path(edit_id: blog.id) %> |
+    <%= button_to "Delete", blog_path(blog), method: :delete%>
+  </div>
+<% end %>
