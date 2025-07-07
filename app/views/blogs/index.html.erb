@@ -1,0 +1,19 @@
+<h1>📚 Welcome to MyBlogsApp</h1>
+<p>This is the homepage.</p>
+
+<div style="margin-top: 30px;"> 
+  <%= link_to "Create New Blog", new_blog_path, class: "btn btn-success", style: "padding: 10px 20px; background-color: #28a745; color: white; text-decoration: none; border-radius: 5px;" %> 
+</div>
+
+<hr>
+
+<h2 style="margin-top: 30px;">📝 All Blogs</h2>
+
+<% @blogs.each do |blog| %>
+  <div style="border: 1px solid #ccc; padding: 15px; margin-bottom: 15px; border-radius: 5px;">
+    <p><%= blog.title %></p>
+    <p><%= blog.description %></p>
+    <%= link_to "Edit", edit_blog_path(blog), style: "margin-right: 10px;" %>
+    <%= button_to "Delete", blog_path(blog), method: :delete, style: "color: red;" %>
+  </div>
+<% end %>
